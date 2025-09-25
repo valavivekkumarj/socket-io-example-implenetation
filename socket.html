@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Socket.IO Notifications</title>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  </head>
+  <body>
+    <h1>Notifications Demo</h1>
+    <ul id="notifications"></ul>
+
+    <script>
+      const userId = "user2"; // 👈 Assume logged-in user
+      const socket = io("http://localhost:3000");
+
+      // Join user room
+      socket.emit("join", userId);
+
+      // Listen for notifications
+      socket.on("newNotification", (data) => {
+        const li = document.createElement("li");
+        li.textContent = `${data.sender}: ${data.message}`;
+        document.getElementById("notifications").appendChild(li);
+      });
+    </script>
+  </body>
+</html>
